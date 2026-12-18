@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241711">
+<title>Our Café | Menu</title>
+<style>
+:root{--ink:#2b1b16;--cream:#fffaf2;--paper:#fffdf9;--accent:#b86d3c;--muted:#806f65;--line:#eadfd2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:linear-gradient(135deg,#211510,#54301f);color:#fff8ed;text-align:center;padding:58px 20px 48px}
+.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e8b78f}
+h1{font-size:clamp(42px,8vw,70px);margin:12px 0 8px;font-weight:500}
+header p{font:15px Arial,sans-serif;color:#e8d7c8;margin:0}
+nav{position:sticky;top:0;z-index:5;background:#fffdf9eF;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px}
+nav a{font:600 12px Arial,sans-serif;color:var(--ink);text-decoration:none;padding:9px 13px;border-radius:30px}
+nav a:hover{background:#f1e3d5;color:#8a4826}
+main{max-width:1050px;margin:0 auto;padding:38px 20px 60px}
+.intro{text-align:center;margin-bottom:36px}
+.intro h2{font-size:30px;font-weight:500;margin:0 0 8px}
+.intro p{font:14px Arial,sans-serif;color:var(--muted);margin:0}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.category{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px 25px;box-shadow:0 8px 25px #4b2c1608;scroll-margin-top:90px}
+.category h2{font-size:24px;font-weight:500;margin:0 0 18px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.category h2 span{margin-right:8px}
+.menu-item{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px dashed #e9ded2;font:15px Arial,sans-serif}
+.menu-item:last-child{border-bottom:0}
+.price{font-weight:700;color:#9b572f;white-space:nowrap}
+.note{font:12px Arial,sans-serif;color:var(--muted);margin:-8px 0 12px}
+.contact{margin-top:28px;background:#f2e6d9;border-radius:18px;padding:28px 20px;text-align:center}
+.contact h2{font-weight:500;font-size:26px;margin:0 0 8px}
+.contact p{font:14px Arial,sans-serif;color:var(--muted);margin:0 0 16px}
+.phone{display:inline-block;background:#2b1b16;color:#fff8ed;text-decoration:none;border-radius:30px;padding:13px 22px;font:600 14px Arial,sans-serif}
+footer{text-align:center;background:#211510;color:#d9c5b4;padding:22px;font:12px Arial,sans-serif}
+@media(max-width:700px){.menu-grid{grid-template-columns:1fr}main{padding:28px 14px 42px}.category{padding:21px 19px}nav{gap:2px}nav a{padding:8px 10px;font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Fresh • Delicious • Made with love</div>
+  <h1>Our Café</h1>
+  <p>Good food, lovely moments.</p>
+</header>
+<nav aria-label="Menu categories">
+  <a href="#desserts">Desserts</a><a href="#fast-food">Fast Food</a>
+  <a href="#chinese">Chinese</a><a href="#pakistani">Pakistani</a>
+  <a href="#drinks">Drinks</a>
+</nav>
+<main>
+  <div class="intro"><h2>Our Menu</h2><p>Explore your favourites and find something delicious.</p></div>
+  <div class="menu-grid">
+    <section class="category" id="desserts">
+      <h2><span>🍰</span>Desserts</h2>
+      <div class="menu-item"><span>Chocolate Cake</span><span class="price">Rs. 450</span></div>
+      <div class="menu-item"><span>Ice Cream</span><span class="price">Rs. 250</span></div>
+      <div class="menu-item"><span>Brownies</span><span class="price">Rs. 350</span></div>
+      <div class="menu-item"><span>Chocolate Lava Cake</span><span class="price">Rs. 550</span></div>
+      <div class="menu-item"><span>Cheesecake</span><span class="price">Rs. 650</span></div>
+      <div class="menu-item"><span>Gulab Jamun</span><span class="price">Rs. 250</span></div>
+      <div class="menu-item"><span>Rasmalai</span><span class="price">Rs. 300</span></div>
+      <div class="menu-item"><span>Kheer</span><span class="price">Rs. 250</span></div>
+      <div class="menu-item"><span>Donuts</span><span class="price">Rs. 250</span></div>
+      <div class="menu-item"><span>Fruit Trifle</span><span class="price">Rs. 300</span></div>
+    </section>
+    <section class="category" id="fast-food">
+      <h2><span>🍔</span>Fast Food</h2>
+      <div class="menu-item"><span>Zinger Burger</span><span class="price">Rs. 600</span></div>
+      <div class="menu-item"><span>Chicken Burger</span><span class="price">Rs. 450</span></div>
+      <div class="menu-item"><span>Beef Burger</span><span class="price">Rs. 550</span></div>
+      <div class="menu-item"><span>Pizza (Small)</span><span class="price">Rs. 500</span></div>
+      <div class="menu-item"><span>Chicken Shawarma</span><span class="price">Rs. 300</span></div>
+      <div class="menu-item"><span>Club Sandwich</span><span class="price">Rs. 550</span></div>
+      <div class="menu-item"><span>French Fries</span><span class="price">Rs. 300</span></div>
+      <div class="menu-item"><span>Chicken Nuggets</span><span class="price">Rs. 500</span></div>
+      <div class="menu-item"><span>Hot Dog</span><span class="price">Rs. 450</span></div>
+      <div class="menu-item"><span>Chicken Wings</span><span class="price">Rs. 550</span></div>
+    </section>
+    <section class="category" id="chinese">
+      <h2><span>🍜</span>Chinese Food</h2>
+      <div class="menu-item"><span>Chicken Chow Mein</span><span class="price">Rs. 650</span></div>
+      <div class="menu-item"><span>Chicken Fried Rice</span><span class="price">Rs. 550</span></div>
+      <div class="menu-item"><span>Chicken Manchurian</span><span class="price">Rs. 850</span></div>
+      <div class="menu-item"><span>Chicken Shashlik</span><span class="price">Rs. 850</span></div>
+      <div class="menu-item"><span>Chicken Chilli Dry</span><span class="price">Rs. 900</span></div>
+      <div class="menu-item"><span>Vegetable Spring Rolls</span><span class="price">Rs. 350</span></div>
+      <div class="menu-item"><span>Chicken Schezwan</span><span class="price">Rs. 900</span></div>
+      <div class="menu-item"><span>Kung Pao Chicken</span><span class="price">Rs. 1,150</span></div>
+      <div class="menu-item"><span>Hot and Sour Soup</span><span class="price">Rs. 400</span></div>
+      <div class="menu-item"><span>Chicken Drumsticks</span><span class="price">Rs. 650</span></div>
+    </section>
+    <section class="category" id="pakistani">
+      <h2><span>🍛</span>Pakistani Food</h2>
+      <div class="menu-item"><span>Chicken Biryani</span><span class="price">Rs. 450</span></div>
+      <div class="menu-item"><span>Beef Pulao</span><span class="price">Rs. 550</span></div>
+      <div class="menu-item"><span>Chicken Karahi (Half)</span><span class="price">Rs. 1,200</span></div>
+      <div class="menu-item"><span>Chicken Karahi (Full)</span><span class="price">Rs. 2,300</span></div>
+      <div class="menu-item"><span>Mutton Karahi (Half)</span><span class="price">Rs. 1,900</span></div>
+      <div class="menu-item"><span>Mutton Karahi (Full)</span><span class="price">Rs. 3,500</span></div>
+      <div class="menu-item"><span>Chicken Haleem</span><span class="price">Rs. 400</span></div>
+      <div class="menu-item"><span>Beef Nihari</span><span class="price">Rs. 600</span></div>
+      <div class="menu-item"><span>Seekh Kebab</span><span class="price">Rs. 450</span></div>
+      <div class="menu-item"><span>Chicken Tikka</span><span class="price">Rs. 550</span></div>
+      <div class="menu-item"><span>Chapli Kebab</span><span class="price">Rs. 500</span></div>
+      <div class="menu-item"><span>Daal Chawal</span><span class="price">Rs. 400</span></div>
+    </section>
+    <section class="category" id="drinks">
+      <h2><span>🥤</span>Drinks &amp; Beverages</h2>
+      <div class="menu-item"><span>Mineral Water (Small)</span><span class="price">Rs. 100</span></div>
+      <div class="menu-item"><span>Cold Drink (Can)</span><span class="price">Rs. 200</span></div>
+      <div class="menu-item"><span>Mint Lemonade</span><span class="price">Rs. 400</span></div>
+      <div class="menu-item"><span>Coffee</span><span class="price">Rs. 350</span></div>
+      <div class="menu-item"><span>Tea (Chai)</span><span class="price">Rs. 180</span></div>
+      <div class="menu-item"><span>Kashmiri Chai</span><span class="price">Rs. 400</span></div>
+      <div class="menu-item"><span>Hot Chocolate</span><span class="price">Rs. 450</span></div>
+      <div class="menu-item"><span>Cold Coffee</span><span class="price">Rs. 500</span></div>
+      <div class="menu-item"><span>Mango Juice</span><span class="price">Rs. 350</span></div>
+      <div class="menu-item"><span>Orange Juice</span><span class="price">Rs. 300</span></div>
+      <div class="menu-item"><span>Strawberry Milkshake</span><span class="price">Rs. 450</span></div>
+      <div class="menu-item"><span>Chocolate Milkshake</span><span class="price">Rs. 450</span></div>
+      <div class="menu-item"><span>Banana Shake</span><span class="price">Rs. 300</span></div>
+      <div class="menu-item"><span>Green Tea</span><span class="price">Rs. 150</span></div>
+      <div class="menu-item"><span>Lassi</span><span class="price">Rs. 250</span></div>
+      <div class="menu-item"><span>Oreo Shake</span><span class="price">Rs. 300</span></div>
+    </section>
+  </div>
+  <section class="contact">
+    <h2>Need help with your order?</h2>
+    <p>Contact our chef for enquiries.</p>
+    <a class="phone" href="tel:03552668471">Call Chef: 0355 2668471</a>
+  </section>
+</main>
+<footer>© 2026 Our Café • Thank you for dining with us!</footer>
+</body>
+</html>
