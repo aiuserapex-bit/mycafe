@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#241711">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#241711" name="theme-color"/>
 <title>Our Café | Menu</title>
 <style>
 :root{--ink:#2b1b16;--cream:#fffaf2;--paper:#fffdf9;--accent:#b86d3c;--muted:#806f65;--line:#eadfd2}
@@ -35,102 +36,181 @@ main{max-width:1050px;margin:0 auto;padding:38px 20px 60px}
 .phone{display:inline-block;background:#2b1b16;color:#fff8ed;text-decoration:none;border-radius:30px;padding:13px 22px;font:600 14px Arial,sans-serif}
 footer{text-align:center;background:#211510;color:#d9c5b4;padding:22px;font:12px Arial,sans-serif}
 @media(max-width:700px){.menu-grid{grid-template-columns:1fr}main{padding:28px 14px 42px}.category{padding:21px 19px}nav{gap:2px}nav a{padding:8px 10px;font-size:11px}}
+
+
+.table-label{margin:18px auto 0!important;display:inline-block;background:#ffffff20;border:1px solid #ffffff55;border-radius:30px;padding:8px 16px;color:#fff8ed!important;font-weight:600}
+.menu-item{flex-wrap:wrap}
+.quantity-control{display:flex;align-items:center;gap:9px;margin-left:auto}
+.qty-btn{width:29px;height:29px;border:1px solid #d8b79e;border-radius:50%;background:#fff8f0;color:#754020;font-size:19px;line-height:1;cursor:pointer}
+.qty{min-width:16px;text-align:center;font-weight:700;color:#2b1b16}
+.order-panel{margin:28px 0;background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 25px #4b2c1608}
+.order-panel h2{font-size:26px;font-weight:500;margin:0 0 8px}
+.order-panel p{font:14px Arial,sans-serif;color:var(--muted)}
+#order-summary{font:14px/1.7 Arial,sans-serif;color:var(--ink);white-space:pre-line}
+#order-total{font:700 18px Arial,sans-serif;color:#9b572f;margin:15px 0}
+.whatsapp-order{display:inline-block;background:#218c54;color:white;text-decoration:none;border-radius:30px;padding:13px 22px;font:700 14px Arial,sans-serif}
+.whatsapp-order.disabled{opacity:.45;pointer-events:none}
+@media(max-width:430px){.menu-item{gap:8px}.quantity-control{width:100%;justify-content:flex-end}.price{margin-left:auto}}
 </style>
 </head>
 <body>
 <header>
-  <div class="eyebrow">Fresh • Delicious • Made with love</div>
-  <h1>Our Café</h1>
-  <p>Good food, lovely moments.</p>
-</header>
+<div class="eyebrow">Fresh • Delicious • Made with love</div>
+<h1>Our Café</h1>
+<p>Good food, lovely moments.</p>
+<p class="table-label" id="table-label">Ordering for Table</p></header>
 <nav aria-label="Menu categories">
-  <a href="#desserts">Desserts</a><a href="#fast-food">Fast Food</a>
-  <a href="#chinese">Chinese</a><a href="#pakistani">Pakistani</a>
-  <a href="#drinks">Drinks</a>
+<a href="#desserts">Desserts</a><a href="#fast-food">Fast Food</a>
+<a href="#chinese">Chinese</a><a href="#pakistani">Pakistani</a>
+<a href="#drinks">Drinks</a>
 </nav>
 <main>
-  <div class="intro"><h2>Our Menu</h2><p>Explore your favourites and find something delicious.</p></div>
-  <div class="menu-grid">
-    <section class="category" id="desserts">
-      <h2><span>🍰</span>Desserts</h2>
-      <div class="menu-item"><span>Chocolate Cake</span><span class="price">Rs. 450</span></div>
-      <div class="menu-item"><span>Ice Cream</span><span class="price">Rs. 250</span></div>
-      <div class="menu-item"><span>Brownies</span><span class="price">Rs. 350</span></div>
-      <div class="menu-item"><span>Chocolate Lava Cake</span><span class="price">Rs. 550</span></div>
-      <div class="menu-item"><span>Cheesecake</span><span class="price">Rs. 650</span></div>
-      <div class="menu-item"><span>Gulab Jamun</span><span class="price">Rs. 250</span></div>
-      <div class="menu-item"><span>Rasmalai</span><span class="price">Rs. 300</span></div>
-      <div class="menu-item"><span>Kheer</span><span class="price">Rs. 250</span></div>
-      <div class="menu-item"><span>Donuts</span><span class="price">Rs. 250</span></div>
-      <div class="menu-item"><span>Fruit Trifle</span><span class="price">Rs. 300</span></div>
-    </section>
-    <section class="category" id="fast-food">
-      <h2><span>🍔</span>Fast Food</h2>
-      <div class="menu-item"><span>Zinger Burger</span><span class="price">Rs. 600</span></div>
-      <div class="menu-item"><span>Chicken Burger</span><span class="price">Rs. 450</span></div>
-      <div class="menu-item"><span>Beef Burger</span><span class="price">Rs. 550</span></div>
-      <div class="menu-item"><span>Pizza (Small)</span><span class="price">Rs. 500</span></div>
-      <div class="menu-item"><span>Chicken Shawarma</span><span class="price">Rs. 300</span></div>
-      <div class="menu-item"><span>Club Sandwich</span><span class="price">Rs. 550</span></div>
-      <div class="menu-item"><span>French Fries</span><span class="price">Rs. 300</span></div>
-      <div class="menu-item"><span>Chicken Nuggets</span><span class="price">Rs. 500</span></div>
-      <div class="menu-item"><span>Hot Dog</span><span class="price">Rs. 450</span></div>
-      <div class="menu-item"><span>Chicken Wings</span><span class="price">Rs. 550</span></div>
-    </section>
-    <section class="category" id="chinese">
-      <h2><span>🍜</span>Chinese Food</h2>
-      <div class="menu-item"><span>Chicken Chow Mein</span><span class="price">Rs. 650</span></div>
-      <div class="menu-item"><span>Chicken Fried Rice</span><span class="price">Rs. 550</span></div>
-      <div class="menu-item"><span>Chicken Manchurian</span><span class="price">Rs. 850</span></div>
-      <div class="menu-item"><span>Chicken Shashlik</span><span class="price">Rs. 850</span></div>
-      <div class="menu-item"><span>Chicken Chilli Dry</span><span class="price">Rs. 900</span></div>
-      <div class="menu-item"><span>Vegetable Spring Rolls</span><span class="price">Rs. 350</span></div>
-      <div class="menu-item"><span>Chicken Schezwan</span><span class="price">Rs. 900</span></div>
-      <div class="menu-item"><span>Kung Pao Chicken</span><span class="price">Rs. 1,150</span></div>
-      <div class="menu-item"><span>Hot and Sour Soup</span><span class="price">Rs. 400</span></div>
-      <div class="menu-item"><span>Chicken Drumsticks</span><span class="price">Rs. 650</span></div>
-    </section>
-    <section class="category" id="pakistani">
-      <h2><span>🍛</span>Pakistani Food</h2>
-      <div class="menu-item"><span>Chicken Biryani</span><span class="price">Rs. 450</span></div>
-      <div class="menu-item"><span>Beef Pulao</span><span class="price">Rs. 550</span></div>
-      <div class="menu-item"><span>Chicken Karahi (Half)</span><span class="price">Rs. 1,200</span></div>
-      <div class="menu-item"><span>Chicken Karahi (Full)</span><span class="price">Rs. 2,300</span></div>
-      <div class="menu-item"><span>Mutton Karahi (Half)</span><span class="price">Rs. 1,900</span></div>
-      <div class="menu-item"><span>Mutton Karahi (Full)</span><span class="price">Rs. 3,500</span></div>
-      <div class="menu-item"><span>Chicken Haleem</span><span class="price">Rs. 400</span></div>
-      <div class="menu-item"><span>Beef Nihari</span><span class="price">Rs. 600</span></div>
-      <div class="menu-item"><span>Seekh Kebab</span><span class="price">Rs. 450</span></div>
-      <div class="menu-item"><span>Chicken Tikka</span><span class="price">Rs. 550</span></div>
-      <div class="menu-item"><span>Chapli Kebab</span><span class="price">Rs. 500</span></div>
-      <div class="menu-item"><span>Daal Chawal</span><span class="price">Rs. 400</span></div>
-    </section>
-    <section class="category" id="drinks">
-      <h2><span>🥤</span>Drinks &amp; Beverages</h2>
-      <div class="menu-item"><span>Mineral Water (Small)</span><span class="price">Rs. 100</span></div>
-      <div class="menu-item"><span>Cold Drink (Can)</span><span class="price">Rs. 200</span></div>
-      <div class="menu-item"><span>Mint Lemonade</span><span class="price">Rs. 400</span></div>
-      <div class="menu-item"><span>Coffee</span><span class="price">Rs. 350</span></div>
-      <div class="menu-item"><span>Tea (Chai)</span><span class="price">Rs. 180</span></div>
-      <div class="menu-item"><span>Kashmiri Chai</span><span class="price">Rs. 400</span></div>
-      <div class="menu-item"><span>Hot Chocolate</span><span class="price">Rs. 450</span></div>
-      <div class="menu-item"><span>Cold Coffee</span><span class="price">Rs. 500</span></div>
-      <div class="menu-item"><span>Mango Juice</span><span class="price">Rs. 350</span></div>
-      <div class="menu-item"><span>Orange Juice</span><span class="price">Rs. 300</span></div>
-      <div class="menu-item"><span>Strawberry Milkshake</span><span class="price">Rs. 450</span></div>
-      <div class="menu-item"><span>Chocolate Milkshake</span><span class="price">Rs. 450</span></div>
-      <div class="menu-item"><span>Banana Shake</span><span class="price">Rs. 300</span></div>
-      <div class="menu-item"><span>Green Tea</span><span class="price">Rs. 150</span></div>
-      <div class="menu-item"><span>Lassi</span><span class="price">Rs. 250</span></div>
-      <div class="menu-item"><span>Oreo Shake</span><span class="price">Rs. 300</span></div>
-    </section>
-  </div>
-  <section class="contact">
-    <h2>Need help with your order?</h2>
-    <p>Contact our chef for enquiries.</p>
-    <a class="phone" href="tel:03002448670">Call Chef: 03002448670</a>
-  </section>
+<div class="intro"><h2>Our Menu</h2><p>Explore your favourites and find something delicious.</p></div>
+<div class="menu-grid">
+<section class="category" id="desserts">
+<h2><span>🍰</span>Desserts</h2>
+<div class="menu-item orderable-item" data-name="Chocolate Cake" data-price="450"><span>Chocolate Cake</span><span class="price">Rs. 450</span><div aria-label="Quantity for Chocolate Cake" class="quantity-control"><button aria-label="Remove one Chocolate Cake" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chocolate Cake" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Ice Cream" data-price="250"><span>Ice Cream</span><span class="price">Rs. 250</span><div aria-label="Quantity for Ice Cream" class="quantity-control"><button aria-label="Remove one Ice Cream" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Ice Cream" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Brownies" data-price="350"><span>Brownies</span><span class="price">Rs. 350</span><div aria-label="Quantity for Brownies" class="quantity-control"><button aria-label="Remove one Brownies" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Brownies" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chocolate Lava Cake" data-price="550"><span>Chocolate Lava Cake</span><span class="price">Rs. 550</span><div aria-label="Quantity for Chocolate Lava Cake" class="quantity-control"><button aria-label="Remove one Chocolate Lava Cake" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chocolate Lava Cake" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Cheesecake" data-price="650"><span>Cheesecake</span><span class="price">Rs. 650</span><div aria-label="Quantity for Cheesecake" class="quantity-control"><button aria-label="Remove one Cheesecake" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Cheesecake" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Gulab Jamun" data-price="250"><span>Gulab Jamun</span><span class="price">Rs. 250</span><div aria-label="Quantity for Gulab Jamun" class="quantity-control"><button aria-label="Remove one Gulab Jamun" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Gulab Jamun" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Rasmalai" data-price="300"><span>Rasmalai</span><span class="price">Rs. 300</span><div aria-label="Quantity for Rasmalai" class="quantity-control"><button aria-label="Remove one Rasmalai" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Rasmalai" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Kheer" data-price="250"><span>Kheer</span><span class="price">Rs. 250</span><div aria-label="Quantity for Kheer" class="quantity-control"><button aria-label="Remove one Kheer" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Kheer" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Donuts" data-price="250"><span>Donuts</span><span class="price">Rs. 250</span><div aria-label="Quantity for Donuts" class="quantity-control"><button aria-label="Remove one Donuts" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Donuts" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Fruit Trifle" data-price="300"><span>Fruit Trifle</span><span class="price">Rs. 300</span><div aria-label="Quantity for Fruit Trifle" class="quantity-control"><button aria-label="Remove one Fruit Trifle" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Fruit Trifle" class="qty-btn plus" type="button">+</button></div></div>
+</section>
+<section class="category" id="fast-food">
+<h2><span>🍔</span>Fast Food</h2>
+<div class="menu-item orderable-item" data-name="Zinger Burger" data-price="600"><span>Zinger Burger</span><span class="price">Rs. 600</span><div aria-label="Quantity for Zinger Burger" class="quantity-control"><button aria-label="Remove one Zinger Burger" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Zinger Burger" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Burger" data-price="450"><span>Chicken Burger</span><span class="price">Rs. 450</span><div aria-label="Quantity for Chicken Burger" class="quantity-control"><button aria-label="Remove one Chicken Burger" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Burger" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Beef Burger" data-price="550"><span>Beef Burger</span><span class="price">Rs. 550</span><div aria-label="Quantity for Beef Burger" class="quantity-control"><button aria-label="Remove one Beef Burger" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Beef Burger" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Pizza (Small)" data-price="500"><span>Pizza (Small)</span><span class="price">Rs. 500</span><div aria-label="Quantity for Pizza (Small)" class="quantity-control"><button aria-label="Remove one Pizza (Small)" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Pizza (Small)" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Shawarma" data-price="300"><span>Chicken Shawarma</span><span class="price">Rs. 300</span><div aria-label="Quantity for Chicken Shawarma" class="quantity-control"><button aria-label="Remove one Chicken Shawarma" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Shawarma" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Club Sandwich" data-price="550"><span>Club Sandwich</span><span class="price">Rs. 550</span><div aria-label="Quantity for Club Sandwich" class="quantity-control"><button aria-label="Remove one Club Sandwich" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Club Sandwich" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="French Fries" data-price="300"><span>French Fries</span><span class="price">Rs. 300</span><div aria-label="Quantity for French Fries" class="quantity-control"><button aria-label="Remove one French Fries" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one French Fries" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Nuggets" data-price="500"><span>Chicken Nuggets</span><span class="price">Rs. 500</span><div aria-label="Quantity for Chicken Nuggets" class="quantity-control"><button aria-label="Remove one Chicken Nuggets" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Nuggets" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Hot Dog" data-price="450"><span>Hot Dog</span><span class="price">Rs. 450</span><div aria-label="Quantity for Hot Dog" class="quantity-control"><button aria-label="Remove one Hot Dog" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Hot Dog" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Wings" data-price="550"><span>Chicken Wings</span><span class="price">Rs. 550</span><div aria-label="Quantity for Chicken Wings" class="quantity-control"><button aria-label="Remove one Chicken Wings" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Wings" class="qty-btn plus" type="button">+</button></div></div>
+</section>
+<section class="category" id="chinese">
+<h2><span>🍜</span>Chinese Food</h2>
+<div class="menu-item orderable-item" data-name="Chicken Chow Mein" data-price="650"><span>Chicken Chow Mein</span><span class="price">Rs. 650</span><div aria-label="Quantity for Chicken Chow Mein" class="quantity-control"><button aria-label="Remove one Chicken Chow Mein" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Chow Mein" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Fried Rice" data-price="550"><span>Chicken Fried Rice</span><span class="price">Rs. 550</span><div aria-label="Quantity for Chicken Fried Rice" class="quantity-control"><button aria-label="Remove one Chicken Fried Rice" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Fried Rice" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Manchurian" data-price="850"><span>Chicken Manchurian</span><span class="price">Rs. 850</span><div aria-label="Quantity for Chicken Manchurian" class="quantity-control"><button aria-label="Remove one Chicken Manchurian" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Manchurian" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Shashlik" data-price="850"><span>Chicken Shashlik</span><span class="price">Rs. 850</span><div aria-label="Quantity for Chicken Shashlik" class="quantity-control"><button aria-label="Remove one Chicken Shashlik" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Shashlik" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Chilli Dry" data-price="900"><span>Chicken Chilli Dry</span><span class="price">Rs. 900</span><div aria-label="Quantity for Chicken Chilli Dry" class="quantity-control"><button aria-label="Remove one Chicken Chilli Dry" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Chilli Dry" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Vegetable Spring Rolls" data-price="350"><span>Vegetable Spring Rolls</span><span class="price">Rs. 350</span><div aria-label="Quantity for Vegetable Spring Rolls" class="quantity-control"><button aria-label="Remove one Vegetable Spring Rolls" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Vegetable Spring Rolls" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Schezwan" data-price="900"><span>Chicken Schezwan</span><span class="price">Rs. 900</span><div aria-label="Quantity for Chicken Schezwan" class="quantity-control"><button aria-label="Remove one Chicken Schezwan" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Schezwan" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Kung Pao Chicken" data-price="1150"><span>Kung Pao Chicken</span><span class="price">Rs. 1,150</span><div aria-label="Quantity for Kung Pao Chicken" class="quantity-control"><button aria-label="Remove one Kung Pao Chicken" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Kung Pao Chicken" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Hot and Sour Soup" data-price="400"><span>Hot and Sour Soup</span><span class="price">Rs. 400</span><div aria-label="Quantity for Hot and Sour Soup" class="quantity-control"><button aria-label="Remove one Hot and Sour Soup" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Hot and Sour Soup" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Drumsticks" data-price="650"><span>Chicken Drumsticks</span><span class="price">Rs. 650</span><div aria-label="Quantity for Chicken Drumsticks" class="quantity-control"><button aria-label="Remove one Chicken Drumsticks" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Drumsticks" class="qty-btn plus" type="button">+</button></div></div>
+</section>
+<section class="category" id="pakistani">
+<h2><span>🍛</span>Pakistani Food</h2>
+<div class="menu-item orderable-item" data-name="Chicken Biryani" data-price="450"><span>Chicken Biryani</span><span class="price">Rs. 450</span><div aria-label="Quantity for Chicken Biryani" class="quantity-control"><button aria-label="Remove one Chicken Biryani" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Biryani" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Beef Pulao" data-price="550"><span>Beef Pulao</span><span class="price">Rs. 550</span><div aria-label="Quantity for Beef Pulao" class="quantity-control"><button aria-label="Remove one Beef Pulao" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Beef Pulao" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Karahi (Half)" data-price="1200"><span>Chicken Karahi (Half)</span><span class="price">Rs. 1,200</span><div aria-label="Quantity for Chicken Karahi (Half)" class="quantity-control"><button aria-label="Remove one Chicken Karahi (Half)" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Karahi (Half)" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Karahi (Full)" data-price="2300"><span>Chicken Karahi (Full)</span><span class="price">Rs. 2,300</span><div aria-label="Quantity for Chicken Karahi (Full)" class="quantity-control"><button aria-label="Remove one Chicken Karahi (Full)" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Karahi (Full)" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Mutton Karahi (Half)" data-price="1900"><span>Mutton Karahi (Half)</span><span class="price">Rs. 1,900</span><div aria-label="Quantity for Mutton Karahi (Half)" class="quantity-control"><button aria-label="Remove one Mutton Karahi (Half)" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Mutton Karahi (Half)" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Mutton Karahi (Full)" data-price="3500"><span>Mutton Karahi (Full)</span><span class="price">Rs. 3,500</span><div aria-label="Quantity for Mutton Karahi (Full)" class="quantity-control"><button aria-label="Remove one Mutton Karahi (Full)" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Mutton Karahi (Full)" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Haleem" data-price="400"><span>Chicken Haleem</span><span class="price">Rs. 400</span><div aria-label="Quantity for Chicken Haleem" class="quantity-control"><button aria-label="Remove one Chicken Haleem" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Haleem" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Beef Nihari" data-price="600"><span>Beef Nihari</span><span class="price">Rs. 600</span><div aria-label="Quantity for Beef Nihari" class="quantity-control"><button aria-label="Remove one Beef Nihari" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Beef Nihari" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Seekh Kebab" data-price="450"><span>Seekh Kebab</span><span class="price">Rs. 450</span><div aria-label="Quantity for Seekh Kebab" class="quantity-control"><button aria-label="Remove one Seekh Kebab" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Seekh Kebab" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chicken Tikka" data-price="550"><span>Chicken Tikka</span><span class="price">Rs. 550</span><div aria-label="Quantity for Chicken Tikka" class="quantity-control"><button aria-label="Remove one Chicken Tikka" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chicken Tikka" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chapli Kebab" data-price="500"><span>Chapli Kebab</span><span class="price">Rs. 500</span><div aria-label="Quantity for Chapli Kebab" class="quantity-control"><button aria-label="Remove one Chapli Kebab" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chapli Kebab" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Daal Chawal" data-price="400"><span>Daal Chawal</span><span class="price">Rs. 400</span><div aria-label="Quantity for Daal Chawal" class="quantity-control"><button aria-label="Remove one Daal Chawal" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Daal Chawal" class="qty-btn plus" type="button">+</button></div></div>
+</section>
+<section class="category" id="drinks">
+<h2><span>🥤</span>Drinks &amp; Beverages</h2>
+<div class="menu-item orderable-item" data-name="Mineral Water (Small)" data-price="100"><span>Mineral Water (Small)</span><span class="price">Rs. 100</span><div aria-label="Quantity for Mineral Water (Small)" class="quantity-control"><button aria-label="Remove one Mineral Water (Small)" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Mineral Water (Small)" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Cold Drink (Can)" data-price="200"><span>Cold Drink (Can)</span><span class="price">Rs. 200</span><div aria-label="Quantity for Cold Drink (Can)" class="quantity-control"><button aria-label="Remove one Cold Drink (Can)" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Cold Drink (Can)" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Mint Lemonade" data-price="400"><span>Mint Lemonade</span><span class="price">Rs. 400</span><div aria-label="Quantity for Mint Lemonade" class="quantity-control"><button aria-label="Remove one Mint Lemonade" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Mint Lemonade" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Coffee" data-price="350"><span>Coffee</span><span class="price">Rs. 350</span><div aria-label="Quantity for Coffee" class="quantity-control"><button aria-label="Remove one Coffee" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Coffee" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Tea (Chai)" data-price="180"><span>Tea (Chai)</span><span class="price">Rs. 180</span><div aria-label="Quantity for Tea (Chai)" class="quantity-control"><button aria-label="Remove one Tea (Chai)" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Tea (Chai)" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Kashmiri Chai" data-price="400"><span>Kashmiri Chai</span><span class="price">Rs. 400</span><div aria-label="Quantity for Kashmiri Chai" class="quantity-control"><button aria-label="Remove one Kashmiri Chai" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Kashmiri Chai" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Hot Chocolate" data-price="450"><span>Hot Chocolate</span><span class="price">Rs. 450</span><div aria-label="Quantity for Hot Chocolate" class="quantity-control"><button aria-label="Remove one Hot Chocolate" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Hot Chocolate" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Cold Coffee" data-price="500"><span>Cold Coffee</span><span class="price">Rs. 500</span><div aria-label="Quantity for Cold Coffee" class="quantity-control"><button aria-label="Remove one Cold Coffee" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Cold Coffee" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Mango Juice" data-price="350"><span>Mango Juice</span><span class="price">Rs. 350</span><div aria-label="Quantity for Mango Juice" class="quantity-control"><button aria-label="Remove one Mango Juice" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Mango Juice" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Orange Juice" data-price="300"><span>Orange Juice</span><span class="price">Rs. 300</span><div aria-label="Quantity for Orange Juice" class="quantity-control"><button aria-label="Remove one Orange Juice" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Orange Juice" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Strawberry Milkshake" data-price="450"><span>Strawberry Milkshake</span><span class="price">Rs. 450</span><div aria-label="Quantity for Strawberry Milkshake" class="quantity-control"><button aria-label="Remove one Strawberry Milkshake" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Strawberry Milkshake" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Chocolate Milkshake" data-price="450"><span>Chocolate Milkshake</span><span class="price">Rs. 450</span><div aria-label="Quantity for Chocolate Milkshake" class="quantity-control"><button aria-label="Remove one Chocolate Milkshake" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Chocolate Milkshake" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Banana Shake" data-price="300"><span>Banana Shake</span><span class="price">Rs. 300</span><div aria-label="Quantity for Banana Shake" class="quantity-control"><button aria-label="Remove one Banana Shake" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Banana Shake" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Green Tea" data-price="150"><span>Green Tea</span><span class="price">Rs. 150</span><div aria-label="Quantity for Green Tea" class="quantity-control"><button aria-label="Remove one Green Tea" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Green Tea" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Lassi" data-price="250"><span>Lassi</span><span class="price">Rs. 250</span><div aria-label="Quantity for Lassi" class="quantity-control"><button aria-label="Remove one Lassi" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Lassi" class="qty-btn plus" type="button">+</button></div></div>
+<div class="menu-item orderable-item" data-name="Oreo Shake" data-price="300"><span>Oreo Shake</span><span class="price">Rs. 300</span><div aria-label="Quantity for Oreo Shake" class="quantity-control"><button aria-label="Remove one Oreo Shake" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Oreo Shake" class="qty-btn plus" type="button">+</button></div></div>
+</section>
+</div>
+<section class="order-panel" id="order-panel"><h2>Your Order</h2><p id="order-hint">Choose quantities from the menu, then send your order on WhatsApp.</p><div id="order-summary">No items selected yet.</div><div id="order-total">Total: Rs. 0</div><a aria-disabled="true" class="whatsapp-order disabled" href="#" id="whatsapp-order">Order on WhatsApp</a></section><section class="contact">
+<h2>Need help with your order?</h2>
+<p>Contact our chef for enquiries.</p>
+<a class="phone" href="https://wa.me/923552668471" rel="noopener" target="_blank">Chat with Chef on WhatsApp</a>
+</section>
 </main>
 <footer>© 2026 Our Café • Thank you for dining with us!</footer>
-</body>
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const table = params.get("table") || "Not specified";
+  const tableLabel = document.getElementById("table-label");
+  if (tableLabel) tableLabel.textContent = `Ordering for Table ${table}`;
+
+  const phone = "923552668471";
+  const items = [...document.querySelectorAll(".orderable-item")];
+
+  function updateOrder() {
+    const selected = [];
+    let total = 0;
+    items.forEach(item => {
+      const qty = Number(item.querySelector(".qty").textContent);
+      if (qty > 0) {
+        const price = Number(item.dataset.price);
+        selected.push({name: item.dataset.name, qty, price});
+        total += qty * price;
+      }
+    });
+
+    const summary = document.getElementById("order-summary");
+    const totalEl = document.getElementById("order-total");
+    const link = document.getElementById("whatsapp-order");
+
+    if (selected.length === 0) {
+      summary.textContent = "No items selected yet.";
+      link.classList.add("disabled");
+      link.setAttribute("aria-disabled", "true");
+      link.href = "#";
+    } else {
+      summary.textContent = selected.map(x =>
+        `${x.qty} × ${x.name} — Rs. ${(x.qty * x.price).toLocaleString("en-PK")}`
+      ).join("\n");
+      link.classList.remove("disabled");
+      link.setAttribute("aria-disabled", "false");
+      const message = [
+        "Hello! I would like to place an order.",
+        `Table Number: ${table}`,
+        "",
+        "Order:",
+        ...selected.map(x => `${x.qty} x ${x.name} — Rs. ${(x.qty * x.price).toLocaleString("en-PK")}`),
+        "",
+        `Total: Rs. ${total.toLocaleString("en-PK")}`
+      ].join("\n");
+      link.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    }
+    totalEl.textContent = `Total: Rs. ${total.toLocaleString("en-PK")}`;
+  }
+
+  items.forEach(item => {
+    const qtyEl = item.querySelector(".qty");
+    item.querySelector(".plus").addEventListener("click", () => {
+      qtyEl.textContent = String(Number(qtyEl.textContent) + 1);
+      updateOrder();
+    });
+    item.querySelector(".minus").addEventListener("click", () => {
+      qtyEl.textContent = String(Math.max(0, Number(qtyEl.textContent) - 1));
+      updateOrder();
+    });
+  });
+  updateOrder();
+})();
+</script></body>
 </html>
