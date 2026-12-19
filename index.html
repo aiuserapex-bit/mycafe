@@ -37,7 +37,6 @@ main{max-width:1050px;margin:0 auto;padding:38px 20px 60px}
 footer{text-align:center;background:#211510;color:#d9c5b4;padding:22px;font:12px Arial,sans-serif}
 @media(max-width:700px){.menu-grid{grid-template-columns:1fr}main{padding:28px 14px 42px}.category{padding:21px 19px}nav{gap:2px}nav a{padding:8px 10px;font-size:11px}}
 
-
 .table-label{margin:18px auto 0!important;display:inline-block;background:#ffffff20;border:1px solid #ffffff55;border-radius:30px;padding:8px 16px;color:#fff8ed!important;font-weight:600}
 .menu-item{flex-wrap:wrap}
 .quantity-control{display:flex;align-items:center;gap:9px;margin-left:auto}
@@ -122,7 +121,7 @@ footer{text-align:center;background:#211510;color:#d9c5b4;padding:22px;font:12px
 <div class="menu-item orderable-item" data-name="Daal Chawal" data-price="400"><span>Daal Chawal</span><span class="price">Rs. 400</span><div aria-label="Quantity for Daal Chawal" class="quantity-control"><button aria-label="Remove one Daal Chawal" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Daal Chawal" class="qty-btn plus" type="button">+</button></div></div>
 </section>
 <section class="category" id="drinks">
-<h2><span>🥤</span>Drinks &amp; Beverages</h2>
+<h2><span>🥤</span>Drinks & Beverages</h2>
 <div class="menu-item orderable-item" data-name="Mineral Water (Small)" data-price="100"><span>Mineral Water (Small)</span><span class="price">Rs. 100</span><div aria-label="Quantity for Mineral Water (Small)" class="quantity-control"><button aria-label="Remove one Mineral Water (Small)" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Mineral Water (Small)" class="qty-btn plus" type="button">+</button></div></div>
 <div class="menu-item orderable-item" data-name="Cold Drink (Can)" data-price="200"><span>Cold Drink (Can)</span><span class="price">Rs. 200</span><div aria-label="Quantity for Cold Drink (Can)" class="quantity-control"><button aria-label="Remove one Cold Drink (Can)" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Cold Drink (Can)" class="qty-btn plus" type="button">+</button></div></div>
 <div class="menu-item orderable-item" data-name="Mint Lemonade" data-price="400"><span>Mint Lemonade</span><span class="price">Rs. 400</span><div aria-label="Quantity for Mint Lemonade" class="quantity-control"><button aria-label="Remove one Mint Lemonade" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Mint Lemonade" class="qty-btn plus" type="button">+</button></div></div>
@@ -141,10 +140,17 @@ footer{text-align:center;background:#211510;color:#d9c5b4;padding:22px;font:12px
 <div class="menu-item orderable-item" data-name="Oreo Shake" data-price="300"><span>Oreo Shake</span><span class="price">Rs. 300</span><div aria-label="Quantity for Oreo Shake" class="quantity-control"><button aria-label="Remove one Oreo Shake" class="qty-btn minus" type="button">−</button><span class="qty">0</span><button aria-label="Add one Oreo Shake" class="qty-btn plus" type="button">+</button></div></div>
 </section>
 </div>
-<section class="order-panel" id="order-panel"><h2>Your Order</h2><p id="order-hint">Choose quantities from the menu, then send your order on WhatsApp.</p><div id="order-summary">No items selected yet.</div><div id="order-total">Total: Rs. 0</div><a aria-disabled="true" class="whatsapp-order disabled" href="#" id="whatsapp-order">Order on WhatsApp</a></section><section class="contact">
+<section class="order-panel" id="order-panel">
+<h2>Your Order</h2>
+<p id="order-hint">Choose quantities from the menu, then send your order on WhatsApp.</p>
+<div id="order-summary">No items selected yet.</div>
+<div id="order-total">Total: Rs. 0</div>
+<a aria-disabled="true" class="whatsapp-order disabled" href="#" id="whatsapp-order" rel="noopener noreferrer" target="_blank">Order on WhatsApp</a>
+</section>
+<section class="contact">
 <h2>Need help with your order?</h2>
 <p>Contact our chef for enquiries.</p>
-<a class="phone" href="https://wa.me/03002448670" rel="noopener" target="_blank">Chat with Chef on WhatsApp</a>
+<a class="phone" href="https://wa.me/923002448670" rel="noopener noreferrer" target="_blank">Chat with Chef on WhatsApp</a>
 </section>
 </main>
 <footer>© 2026 Our Café • Thank you for dining with us!</footer>
@@ -155,8 +161,10 @@ footer{text-align:center;background:#211510;color:#d9c5b4;padding:22px;font:12px
   const tableLabel = document.getElementById("table-label");
   if (tableLabel) tableLabel.textContent = `Ordering for Table ${table}`;
 
-  const phone = "03002448670";
+  const displayPhone = "03002448670";
+  const waPhone = "923002448670"; // Pakistan country code + 03002448670 without leading 0
   const items = [...document.querySelectorAll(".orderable-item")];
+  const orderLink = document.getElementById("whatsapp-order");
 
   function updateOrder() {
     const selected = [];
@@ -165,39 +173,53 @@ footer{text-align:center;background:#211510;color:#d9c5b4;padding:22px;font:12px
       const qty = Number(item.querySelector(".qty").textContent);
       if (qty > 0) {
         const price = Number(item.dataset.price);
-        selected.push({name: item.dataset.name, qty, price});
+        selected.push({ name: item.dataset.name, qty, price });
         total += qty * price;
       }
     });
 
     const summary = document.getElementById("order-summary");
     const totalEl = document.getElementById("order-total");
-    const link = document.getElementById("whatsapp-order");
 
     if (selected.length === 0) {
       summary.textContent = "No items selected yet.";
-      link.classList.add("disabled");
-      link.setAttribute("aria-disabled", "true");
-      link.href = "#";
+      orderLink.classList.add("disabled");
+      orderLink.setAttribute("aria-disabled", "true");
+      orderLink.href = "#";
+      delete orderLink.dataset.waUrl;
     } else {
       summary.textContent = selected.map(x =>
         `${x.qty} × ${x.name} — Rs. ${(x.qty * x.price).toLocaleString("en-PK")}`
       ).join("\n");
-      link.classList.remove("disabled");
-      link.setAttribute("aria-disabled", "false");
+      orderLink.classList.remove("disabled");
+      orderLink.setAttribute("aria-disabled", "false");
+
       const message = [
         "Hello! I would like to place an order.",
         `Table Number: ${table}`,
+        `Contact: ${displayPhone}`,
         "",
-        "Order:",
-        ...selected.map(x => `${x.qty} x ${x.name} — Rs. ${(x.qty * x.price).toLocaleString("en-PK")}`),
+        "Order Summary:",
+        ...selected.map(x => `• ${x.qty} × ${x.name} — Rs. ${(x.qty * x.price).toLocaleString("en-PK")}`),
         "",
         `Total: Rs. ${total.toLocaleString("en-PK")}`
       ].join("\n");
-      link.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+      const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
+      orderLink.href = waUrl;
+      orderLink.dataset.waUrl = waUrl;
     }
     totalEl.textContent = `Total: Rs. ${total.toLocaleString("en-PK")}`;
   }
+
+  orderLink.addEventListener("click", (e) => {
+    if (orderLink.classList.contains("disabled") || !orderLink.dataset.waUrl) {
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    window.open(orderLink.dataset.waUrl, "_blank", "noopener,noreferrer");
+  });
 
   items.forEach(item => {
     const qtyEl = item.querySelector(".qty");
@@ -210,7 +232,9 @@ footer{text-align:center;background:#211510;color:#d9c5b4;padding:22px;font:12px
       updateOrder();
     });
   });
+
   updateOrder();
 })();
-</script></body>
+</script>
+</body>
 </html>
